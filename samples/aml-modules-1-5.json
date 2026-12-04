@@ -1,0 +1,715 @@
+{
+ "id": "aml-m1-m5",
+ "title": "Advanced Machine Learning — Modules 1 to 5",
+ "subject": "Advanced Machine Learning (AI351)",
+ "custom": true,
+ "topics": {
+  "m1": "Module 1 — Generative Models for Discrete Data",
+  "m2": "Module 2 — Gaussian Models",
+  "m3": "Module 3 — Bayesian and Frequentist Statistics",
+  "m4": "Module 4 — Clustering",
+  "m5": "Module 5 — Deep Learning"
+ },
+ "questions": [
+  {
+   "id": "M1-001",
+   "topic": "m1",
+   "d": 1,
+   "q": "After observing new successes in a Beta-Binomial model, the posterior Beta(a, b) changes by:",
+   "o": [
+    "Multiplying a and b by the number of trials",
+    "Leaving a unchanged and increasing only b",
+    "Replacing a and b with the sample mean",
+    "Adding the number of successes to a and failures to b"
+   ],
+   "a": 3,
+   "e": "Posterior is Beta(a + N<sub>1</sub>, b + N<sub>0</sub>): successes are added to a, failures to b."
+  },
+  {
+   "id": "M1-002",
+   "topic": "m1",
+   "d": 2,
+   "q": "The Beta distribution is conjugate to the Binomial likelihood because:",
+   "o": [
+    "The posterior is again a Beta distribution",
+    "The likelihood becomes uniform",
+    "The prior no longer affects the result",
+    "The posterior becomes a Gaussian"
+   ],
+   "a": 0,
+   "e": "With a Beta prior and Binomial likelihood the posterior stays in the Beta family."
+  },
+  {
+   "id": "M1-003",
+   "topic": "m1",
+   "d": 2,
+   "q": "The posterior predictive distribution gives:",
+   "o": [
+    "The probability of a future observation, averaged over the posterior",
+    "The most likely value of the parameter only",
+    "The likelihood of the training data",
+    "The prior probability of the parameter"
+   ],
+   "a": 0,
+   "e": "It integrates the likelihood of new data over the posterior of the parameters."
+  },
+  {
+   "id": "M1-004",
+   "topic": "m1",
+   "d": 1,
+   "q": "In a spam filter, Naive Bayes assumes that the words (features) are:",
+   "o": [
+    "Normally distributed",
+    "Perfectly correlated with each other",
+    "Conditionally independent given the class",
+    "Independent of the class label"
+   ],
+   "a": 2,
+   "e": "Naive Bayes assumes features are conditionally independent given the class."
+  },
+  {
+   "id": "M1-005",
+   "topic": "m1",
+   "d": 1,
+   "q": "Laplace (add-one) smoothing mainly prevents:",
+   "o": [
+    "Classes with too many examples",
+    "Negative probabilities",
+    "Overflow when multiplying large numbers",
+    "Zero probabilities for words not seen in training"
+   ],
+   "a": 3,
+   "e": "Adding a pseudo-count keeps unseen words from getting probability zero."
+  },
+  {
+   "id": "M1-006",
+   "topic": "m1",
+   "d": 2,
+   "q": "The log-sum-exp trick is used to:",
+   "o": [
+    "Remove the need for smoothing",
+    "Speed up matrix multiplication",
+    "Compute log(Σ e<sup>x</sup>) without numerical overflow or underflow",
+    "Turn a product of probabilities into a sum of counts"
+   ],
+   "a": 2,
+   "e": "Subtracting the maximum before exponentiating keeps the computation numerically stable."
+  },
+  {
+   "id": "M1-007",
+   "topic": "m1",
+   "d": 1,
+   "q": "Mutual information between a feature and the class is commonly used for:",
+   "o": [
+    "Normalising the data",
+    "Choosing the learning rate",
+    "Feature selection",
+    "Initialising cluster centres"
+   ],
+   "a": 2,
+   "e": "Features with high mutual information with the class are kept."
+  },
+  {
+   "id": "M1-008",
+   "topic": "m1",
+   "d": 1,
+   "q": "Bag-of-Words represents a document as:",
+   "o": [
+    "A vector of word counts or frequencies",
+    "A single average word embedding",
+    "An ordered sequence of sentences",
+    "A parse tree of its grammar"
+   ],
+   "a": 0,
+   "e": "Word order is ignored; only counts or frequencies are kept."
+  },
+  {
+   "id": "M1-009",
+   "topic": "m1",
+   "d": 3,
+   "q": "For predicting churn rates across many stores with different numbers of customers, the Beta-Binomial model is suitable because it:",
+   "o": [
+    "Assumes every store has exactly the same rate",
+    "Models binary outcomes with a success rate that varies between groups",
+    "Requires continuous Gaussian features",
+    "Works only when there is one trial per store"
+   ],
+   "a": 1,
+   "e": "The Beta prior lets the success probability vary across groups (overdispersion)."
+  },
+  {
+   "id": "M1-010",
+   "topic": "m1",
+   "d": 2,
+   "q": "Naive Bayes is widely used for text classification mainly because it:",
+   "o": [
+    "Needs no training data",
+    "Always gives the most accurate model",
+    "Trains very fast and works well with many sparse features",
+    "Models word order explicitly"
+   ],
+   "a": 2,
+   "e": "Counting-based training is fast and scales to large vocabularies."
+  },
+  {
+   "id": "M2-001",
+   "topic": "m2",
+   "d": 2,
+   "q": "In Gaussian Discriminant Analysis, if all classes share the same covariance matrix, the decision boundary is:",
+   "o": [
+    "Undefined",
+    "Linear",
+    "Quadratic",
+    "Circular around each mean"
+   ],
+   "a": 1,
+   "e": "With a shared covariance the quadratic terms cancel (LDA), giving a linear boundary."
+  },
+  {
+   "id": "M2-002",
+   "topic": "m2",
+   "d": 1,
+   "q": "A covariance matrix captures:",
+   "o": [
+    "The number of samples per class",
+    "Only the mean of each feature",
+    "The variance of each feature and the correlation between features",
+    "The class labels of the data"
+   ],
+   "a": 2,
+   "e": "Diagonal entries are variances; off-diagonal entries are covariances."
+  },
+  {
+   "id": "M2-003",
+   "topic": "m2",
+   "d": 2,
+   "q": "Two jointly Gaussian variables with zero covariance are:",
+   "o": [
+    "Independent",
+    "Dependent but uncorrelated",
+    "Always perfectly correlated",
+    "Identically distributed"
+   ],
+   "a": 0,
+   "e": "For jointly Gaussian variables, uncorrelated implies independent."
+  },
+  {
+   "id": "M2-004",
+   "topic": "m2",
+   "d": 3,
+   "q": "A main computational challenge of GDA in very high dimensions is:",
+   "o": [
+    "Storing the class labels",
+    "Sorting the training data",
+    "Computing the class priors",
+    "Estimating and inverting a large covariance matrix"
+   ],
+   "a": 3,
+   "e": "A D×D covariance has O(D²) parameters and inversion costs O(D³)."
+  },
+  {
+   "id": "M2-005",
+   "topic": "m2",
+   "d": 1,
+   "q": "A multivariate normal (MVN) model is useful because it captures:",
+   "o": [
+    "Missing class labels",
+    "Discrete category counts",
+    "Only the order of the samples",
+    "Dependencies between features"
+   ],
+   "a": 3,
+   "e": "The covariance matrix models how features vary together."
+  },
+  {
+   "id": "M2-006",
+   "topic": "m2",
+   "d": 2,
+   "q": "If each class in GDA has its own covariance matrix, the decision boundary is generally:",
+   "o": [
+    "Quadratic",
+    "Linear",
+    "Always a straight vertical line",
+    "Identical to k-means"
+   ],
+   "a": 0,
+   "e": "Class-specific covariances give Quadratic Discriminant Analysis (QDA)."
+  },
+  {
+   "id": "M2-007",
+   "topic": "m2",
+   "d": 3,
+   "q": "The Wishart distribution is mainly used as a prior over:",
+   "o": [
+    "Covariance (or precision) matrices",
+    "Class labels",
+    "Learning rates",
+    "Cluster counts"
+   ],
+   "a": 0,
+   "e": "Wishart / inverse-Wishart are conjugate priors for Gaussian precision / covariance."
+  },
+  {
+   "id": "M2-008",
+   "topic": "m2",
+   "d": 2,
+   "q": "A covariance matrix must be positive definite so that:",
+   "o": [
+    "The mean is always zero",
+    "The matrix has only integer values",
+    "All features are independent",
+    "The Gaussian density is valid and can be normalised"
+   ],
+   "a": 3,
+   "e": "Positive definiteness ensures an invertible matrix and a proper density."
+  },
+  {
+   "id": "M2-009",
+   "topic": "m2",
+   "d": 3,
+   "q": "In a loan-default dataset, two features that are almost perfectly correlated can make the covariance matrix:",
+   "o": [
+    "Negative definite",
+    "The identity matrix",
+    "Nearly singular (ill-conditioned)",
+    "Diagonal"
+   ],
+   "a": 2,
+   "e": "Near-duplicate features make the matrix close to singular, so inversion is unstable."
+  },
+  {
+   "id": "M2-010",
+   "topic": "m2",
+   "d": 1,
+   "q": "A multivariate normal distribution is fully described by its:",
+   "o": [
+    "Mode and number of samples",
+    "Mean vector and covariance matrix",
+    "Median and range",
+    "Minimum and maximum values"
+   ],
+   "a": 1,
+   "e": "μ and Σ completely specify an MVN."
+  },
+  {
+   "id": "M3-001",
+   "topic": "m3",
+   "d": 1,
+   "q": "Bayes' theorem combines the prior with the ___ to give the posterior.",
+   "o": [
+    "Learning rate",
+    "Loss function",
+    "Likelihood",
+    "Test error"
+   ],
+   "a": 2,
+   "e": "Posterior ∝ likelihood × prior."
+  },
+  {
+   "id": "M3-002",
+   "topic": "m3",
+   "d": 2,
+   "q": "The marginal likelihood (model evidence) is mainly used for:",
+   "o": [
+    "Comparing different models",
+    "Computing gradients",
+    "Normalising the input features",
+    "Choosing the batch size"
+   ],
+   "a": 0,
+   "e": "Bayes factors compare models using their evidence."
+  },
+  {
+   "id": "M3-003",
+   "topic": "m3",
+   "d": 2,
+   "q": "Hierarchical Bayesian models help mainly by:",
+   "o": [
+    "Sharing statistical strength between related groups",
+    "Removing the need for priors",
+    "Making all parameters equal to zero",
+    "Treating every group completely separately"
+   ],
+   "a": 0,
+   "e": "Group parameters share a common prior, so small groups borrow information."
+  },
+  {
+   "id": "M3-004",
+   "topic": "m3",
+   "d": 3,
+   "q": "Empirical Bayes estimates the hyperparameters of the prior from:",
+   "o": [
+    "The observed data",
+    "A fixed value chosen before seeing data",
+    "Random guessing",
+    "The test set only"
+   ],
+   "a": 0,
+   "e": "It maximises the marginal likelihood of the data to set the hyperparameters."
+  },
+  {
+   "id": "M3-005",
+   "topic": "m3",
+   "d": 2,
+   "q": "Bayesian decision theory chooses the action that minimises the expected:",
+   "o": [
+    "Training time",
+    "Loss (posterior risk)",
+    "Number of parameters",
+    "Prior probability"
+   ],
+   "a": 1,
+   "e": "Actions are chosen to minimise posterior expected loss."
+  },
+  {
+   "id": "M3-006",
+   "topic": "m3",
+   "d": 1,
+   "q": "An estimator is unbiased if:",
+   "o": [
+    "It is computed by Bayes' theorem",
+    "Its expected value equals the true parameter",
+    "It has zero variance",
+    "It always uses all the data"
+   ],
+   "a": 1,
+   "e": "Bias = E[θ̂] − θ = 0."
+  },
+  {
+   "id": "M3-007",
+   "topic": "m3",
+   "d": 2,
+   "q": "An estimator is consistent if:",
+   "o": [
+    "It has the smallest variance",
+    "It gives the same answer on every dataset",
+    "It is unbiased for small samples",
+    "It converges to the true parameter as the amount of data grows"
+   ],
+   "a": 3,
+   "e": "Consistency is about behaviour as N → ∞."
+  },
+  {
+   "id": "M3-008",
+   "topic": "m3",
+   "d": 1,
+   "q": "Empirical Risk Minimisation (ERM) minimises:",
+   "o": [
+    "The number of features",
+    "The average loss on the training data",
+    "The loss on the test data",
+    "The prior probability"
+   ],
+   "a": 1,
+   "e": "ERM replaces the true risk with the empirical average loss."
+  },
+  {
+   "id": "M3-009",
+   "topic": "m3",
+   "d": 1,
+   "q": "Very low training error but high test error indicates:",
+   "o": [
+    "Overfitting",
+    "Underfitting",
+    "Too little model capacity",
+    "A perfect model"
+   ],
+   "a": 0,
+   "e": "The model fits noise in the training data and does not generalise."
+  },
+  {
+   "id": "M3-010",
+   "topic": "m3",
+   "d": 3,
+   "q": "For medical diagnosis where a missed disease costs far more than a false alarm, the best approach is:",
+   "o": [
+    "Bayesian decision theory with an asymmetric loss",
+    "Always predicting the most frequent class",
+    "Minimising plain 0-1 error",
+    "Ignoring the posterior probabilities"
+   ],
+   "a": 0,
+   "e": "A loss matrix with unequal costs shifts the decision threshold."
+  },
+  {
+   "id": "M4-001",
+   "topic": "m4",
+   "d": 1,
+   "q": "Grouping customers into segments without any labels is an example of:",
+   "o": [
+    "Classification",
+    "Clustering",
+    "Regression",
+    "Reinforcement learning"
+   ],
+   "a": 1,
+   "e": "Clustering finds groups in unlabelled data."
+  },
+  {
+   "id": "M4-002",
+   "topic": "m4",
+   "d": 1,
+   "q": "In clustering, the similarity (or distance) measure decides:",
+   "o": [
+    "How alike two data points are",
+    "The size of the test set",
+    "How many labels exist",
+    "The learning rate"
+   ],
+   "a": 0,
+   "e": "The choice of similarity shapes which points end up together."
+  },
+  {
+   "id": "M4-003",
+   "topic": "m4",
+   "d": 2,
+   "q": "The silhouette score is used to:",
+   "o": [
+    "Remove outliers automatically",
+    "Compute the posterior",
+    "Choose the activation function",
+    "Evaluate how well points fit their clusters"
+   ],
+   "a": 3,
+   "e": "It compares cohesion inside a cluster with separation from the nearest other cluster."
+  },
+  {
+   "id": "M4-004",
+   "topic": "m4",
+   "d": 2,
+   "q": "Affinity propagation finds clusters by choosing:",
+   "o": [
+    "A fixed number k given by the user",
+    "Random centroids that may not be data points",
+    "Exemplars — actual data points that represent each cluster",
+    "The longest edge in a tree"
+   ],
+   "a": 2,
+   "e": "Points exchange messages until some become exemplars."
+  },
+  {
+   "id": "M4-005",
+   "topic": "m4",
+   "d": 3,
+   "q": "Spectral clustering works especially well for:",
+   "o": [
+    "Data without any similarity measure",
+    "Only spherical clusters of equal size",
+    "Non-convex or nonlinearly shaped clusters",
+    "Supervised classification"
+   ],
+   "a": 2,
+   "e": "Using graph Laplacian eigenvectors it can separate rings, moons and other shapes."
+  },
+  {
+   "id": "M4-006",
+   "topic": "m4",
+   "d": 1,
+   "q": "Hierarchical clustering represents its result as a:",
+   "o": [
+    "Histogram",
+    "Dendrogram",
+    "Confusion matrix",
+    "Decision tree classifier"
+   ],
+   "a": 1,
+   "e": "The dendrogram shows the order in which clusters merge."
+  },
+  {
+   "id": "M4-007",
+   "topic": "m4",
+   "d": 2,
+   "q": "Agglomerative clustering starts with:",
+   "o": [
+    "Every data point in its own cluster",
+    "Two clusters of equal size",
+    "k random centroids",
+    "All points in one cluster"
+   ],
+   "a": 0,
+   "e": "It repeatedly merges the closest pair of clusters (bottom-up)."
+  },
+  {
+   "id": "M4-008",
+   "topic": "m4",
+   "d": 3,
+   "q": "Dirichlet Process mixture models are useful when:",
+   "o": [
+    "All data are labelled",
+    "The number of clusters is not known in advance",
+    "Features must be binary",
+    "The number of clusters is fixed at two"
+   ],
+   "a": 1,
+   "e": "The DP prior lets the model grow the number of clusters with the data."
+  },
+  {
+   "id": "M4-009",
+   "topic": "m4",
+   "d": 2,
+   "q": "Community detection in a social network graph often uses:",
+   "o": [
+    "Naive Bayes",
+    "Linear regression",
+    "Principal component regression",
+    "Spectral clustering"
+   ],
+   "a": 3,
+   "e": "Graph-based spectral methods find densely connected groups."
+  },
+  {
+   "id": "M4-010",
+   "topic": "m4",
+   "d": 3,
+   "q": "Clustering rows (data points) and columns (features) at the same time is called:",
+   "o": [
+    "K-means",
+    "Feature scaling",
+    "Hierarchical regression",
+    "Bi-clustering (co-clustering)"
+   ],
+   "a": 3,
+   "e": "Co-clustering finds groups of points that share patterns on groups of features."
+  },
+  {
+   "id": "M5-001",
+   "topic": "m5",
+   "d": 1,
+   "q": "Multiple hidden layers allow a neural network to learn:",
+   "o": [
+    "Exactly one feature per layer",
+    "Fewer features than the input",
+    "Hierarchical representations (simple to complex features)",
+    "Only linear functions"
+   ],
+   "a": 2,
+   "e": "Each layer builds more abstract features from the previous one."
+  },
+  {
+   "id": "M5-002",
+   "topic": "m5",
+   "d": 1,
+   "q": "The key property of an activation function such as ReLU or sigmoid is:",
+   "o": [
+    "Non-linearity",
+    "Always producing zero",
+    "Removing the need for weights",
+    "Keeping every value unchanged"
+   ],
+   "a": 0,
+   "e": "Without non-linear activations a deep network collapses to a linear model."
+  },
+  {
+   "id": "M5-003",
+   "topic": "m5",
+   "d": 1,
+   "q": "An autoencoder is trained to:",
+   "o": [
+    "Generate random noise",
+    "Sort the training data",
+    "Reconstruct its own input",
+    "Predict a class label"
+   ],
+   "a": 2,
+   "e": "It minimises reconstruction error between input and output."
+  },
+  {
+   "id": "M5-004",
+   "topic": "m5",
+   "d": 2,
+   "q": "A bottleneck layer in an autoencoder forces the network to:",
+   "o": [
+    "Copy the input exactly with no compression",
+    "Learn a compressed representation of the input",
+    "Increase the number of features",
+    "Ignore the input"
+   ],
+   "a": 1,
+   "e": "The narrow layer must keep only the most useful information."
+  },
+  {
+   "id": "M5-005",
+   "topic": "m5",
+   "d": 2,
+   "q": "A denoising autoencoder learns to:",
+   "o": [
+    "Classify images directly",
+    "Recover clean inputs from corrupted ones",
+    "Memorise the training set",
+    "Add more noise to the data"
+   ],
+   "a": 1,
+   "e": "Training on noisy inputs gives features that are robust to noise."
+  },
+  {
+   "id": "M5-006",
+   "topic": "m5",
+   "d": 3,
+   "q": "Boltzmann machines are:",
+   "o": [
+    "Rule-based expert systems",
+    "Decision trees",
+    "Energy-based probabilistic models",
+    "Linear regression models"
+   ],
+   "a": 2,
+   "e": "They define a probability through an energy function over visible and hidden units."
+  },
+  {
+   "id": "M5-007",
+   "topic": "m5",
+   "d": 3,
+   "q": "Greedy layer-wise pre-training of a Deep Belief Network means:",
+   "o": [
+    "Training only the output layer",
+    "Training layers in random order",
+    "Training one layer (RBM) at a time, bottom to top",
+    "Training all layers together from the start"
+   ],
+   "a": 2,
+   "e": "Each RBM is trained on the outputs of the layer below, then the whole network is fine-tuned."
+  },
+  {
+   "id": "M5-008",
+   "topic": "m5",
+   "d": 1,
+   "q": "For classifying MNIST digits, the output layer usually gives:",
+   "o": [
+    "The pixel mean of the input",
+    "A probability for each of the 10 digit classes (softmax)",
+    "A single reconstructed image",
+    "A cluster index without probabilities"
+   ],
+   "a": 1,
+   "e": "A softmax layer outputs class probabilities for digits 0–9."
+  },
+  {
+   "id": "M5-009",
+   "topic": "m5",
+   "d": 2,
+   "q": "Deep networks are effective mainly because they:",
+   "o": [
+    "Never overfit",
+    "Compose simple features into increasingly complex ones",
+    "Do not need training data",
+    "Use fewer parameters than any shallow model"
+   ],
+   "a": 1,
+   "e": "Hierarchical composition lets them represent complex functions efficiently."
+  },
+  {
+   "id": "M5-010",
+   "topic": "m5",
+   "d": 3,
+   "q": "Blurry reconstructions from an autoencoder can often be improved by:",
+   "o": [
+    "Using fewer training images",
+    "Setting all weights to zero",
+    "Removing the decoder",
+    "Better architecture and loss design (e.g. convolutional layers, perceptual loss)"
+   ],
+   "a": 3,
+   "e": "Pixel-wise MSE averages possibilities; better architectures and losses keep detail."
+  }
+ ]
+}

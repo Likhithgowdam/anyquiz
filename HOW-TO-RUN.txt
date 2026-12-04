@@ -1,0 +1,29 @@
+ANYQUIZ — HOW TO RUN  (works for any subject)
+=============================================
+
+A) IN THE COMPUTER LAB (many PCs, no internet)
+   1. Teacher's laptop and student PCs on the same network (lab LAN / Wi-Fi / phone hotspot
+      with mobile data off). On Windows set the network to "Private".
+   2. Teacher's laptop needs Python 3 (python.org, tick "Add Python to PATH").
+   3. Double-click  start-server.bat   (or run:  python server.py)
+      The window shows, for example:
+          Students open:    http://192.168.1.20:8000
+          Instructor opens: http://192.168.1.20:8000/host.html
+      If Windows Firewall asks, click "Allow" for Private networks.
+   4. Teacher opens the instructor address and logs in (PIN quiz2026 unless changed).
+   5. Set your questions: "Set questions" (type them, with images, marks, time)
+      or "Import from PDF" (a PDF that already has MCQs + answers).
+   6. Show the 4-digit session code on the projector. Students type the student address
+      in the browser and join.
+   7. Start quiz -> End quiz -> Excel to download the marks.
+   8. Keep the server window open until results are exported.
+
+   * Answers stay on the teacher's laptop; students' PCs never receive them.
+   * Everything is saved in the "data" folder; refresh / restart loses nothing.
+   * Forgot a changed PIN? Close the server, delete data\config.json, start again.
+
+B) DEMO ON ONE COMPUTER (no server)
+   Open host.html (dashboard) and index.html (student) in the same browser.
+   "Simulate class" adds 70 fake students.
+
+See README.md for all details.

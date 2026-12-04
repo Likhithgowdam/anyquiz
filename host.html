@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Instructor</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="host">
+<canvas id="bg-dots" aria-hidden="true"></canvas>
+
+<!-- ======================= HOST: LOGIN ======================= -->
+<section class="screen center" id="s-hostlogin">
+  <div class="card join">
+    <div class="org" data-org hidden></div>
+    <div class="brand"><div class="logo"></div><div><b class="j-head" data-gradient>Instructor dashboard</b><div class="muted tiny">Host the quiz &amp; see live results</div></div></div>
+    <p class="idle-msg" id="h-idle"></p>
+    <div class="field" id="f-pin" style="margin-top:22px"><label for="h-pin">Host PIN</label><div class="inw pinw"><input id="h-pin" type="password" placeholder="Enter host PIN" autocomplete="off"><button type="button" class="eye" id="h-eye" title="Show PIN" aria-label="Show PIN"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="fmsg warn" id="h-caps"></div></div>
+    <button class="btn" id="h-login">Open dashboard</button>
+    <div class="err" id="h-err"></div>
+    <div class="foot-link"><a href="index.html">← Back to student join</a></div>
+  </div>
+</section>
+
+<!-- ======================= HOST: DASHBOARD ======================= -->
+<section class="screen" id="s-host">
+  <div class="hbar">
+    <div class="brand"><div class="logo"></div><div><b id="h-title" data-gradient></b><div class="muted tiny" id="h-sub"></div></div></div>
+    <div class="code"><span>Session<br>code</span><b id="h-code">----</b></div>
+    <span class="pill" id="h-phase">Lobby</span>
+    <div class="actions">
+      <button class="btn ok" id="h-start"><i data-icon="play"></i>Start quiz</button>
+      <button class="btn bad" id="h-end" style="display:none"><i data-icon="stop"></i>End quiz</button>
+      <button class="btn ghost" id="h-pause" style="display:none" title="Stop / restart every student's timer">Pause all</button>
+      <button class="btn ghost" id="h-proj" title="Big-screen top-10 for the projector"><i data-icon="trophy"></i>Leaderboard</button>
+      <button class="btn ghost" id="h-xlsx"><i data-icon="download"></i>Excel</button>
+      <button class="btn ghost" id="h-csv"><i data-icon="download"></i>CSV</button>
+      <button class="btn ghost" id="h-sim" title="Adds 70 simulated students for a demo"><i data-icon="flask"></i>Simulate class</button>
+      <button class="btn ghost" id="h-new" title="Start a fresh session (clears results)"><i data-icon="refresh"></i>New session</button>
+      <button class="btn ghost" id="h-theme" title="Toggle light / dark theme" aria-label="Toggle theme"><span class="mini-ts"></span></button>
+      <button class="btn ghost" id="h-brand" title="Institution name and logo"><i data-icon="image"></i>Branding</button>
+      <button class="btn ghost" id="h-set" title="All quiz, fair-play, join-page and look settings"><i data-icon="gear"></i>Settings</button>
+      <button class="btn ghost" id="h-pinbtn" title="Change host PIN" aria-label="Change host PIN"><i data-icon="key"></i></button>
+    </div>
+  </div>
+  <div class="banner" id="h-banner">Demo mode: live results arrive from student tabs open in <b>this same browser</b>, or use <b>Simulate class</b>. For the lab, start the server (<b>start-server.bat</b>) and open this page from it.</div>
+  <div class="hgrid">
+    <div>
+      <div class="panel card bank-panel" id="h-bank">
+        <div class="bank-info"><div class="bank-ic" data-icon="book"></div><div><b id="hb-title"></b><span class="muted tiny" id="hb-meta"></span></div></div>
+        <div class="bank-act"><button class="btn ghost sm" id="hb-reset" hidden>Use built-in sample questions</button><button class="btn ghost sm" id="hb-import"><i data-icon="upload"></i>Import from PDF</button><button class="btn sm" id="hb-edit"><i data-icon="pencil"></i>Set questions</button></div>
+      </div>
+      <div class="panel card" id="h-settings">
+        <h3>Quiz settings <span class="muted tiny" id="h-lockmsg"></span><button class="btn ghost sm hs-more" id="hs-more"><i data-icon="gear"></i>More settings</button></h3>
+        <div class="settings">
+          <div><label for="hs-n">Questions per student</label><input id="hs-n" type="number" min="1" max="108" value="30"></div>
+          <div><label for="hs-sec">Seconds per question</label><select id="hs-sec"><option>5</option><option>8</option><option>10</option><option>12</option><option selected>15</option><option>20</option><option>25</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select></div>
+          <div><label>Students see</label><div class="toggle" id="hs-reveal-wrap"><input type="checkbox" id="hs-reveal" checked><span>Score at the end</span></div><div class="toggle" id="hs-review-wrap" style="margin-top:6px"><input type="checkbox" id="hs-review" checked><span>Answer review after end</span></div></div>
+          <div class="muted tiny" id="hs-info" style="padding-top:20px;line-height:1.55"></div>
+        </div>
+        <div class="rules-edit">
+          <label for="hs-rules"><i data-icon="list"></i>Your rules for students <span class="muted">— one per line · shown on the join page and in the Quiz Room, after the standard quiz rules · can be changed any time</span></label>
+          <textarea id="hs-rules" rows="3" maxlength="800" spellcheck="true" placeholder="e.g. Keep your phone switched off and in your bag&#10;No talking once the quiz has started&#10;Calculators are not allowed"></textarea>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile card" style="--tc:var(--accent)"><i class="ic" data-icon="users"></i><span>Joined</span><b id="t-joined">0</b></div>
+        <div class="tile card" style="--tc:var(--accent2)"><i class="ic" data-icon="pencil"></i><span>Answering</span><b id="t-active">0</b></div>
+        <div class="tile card" style="--tc:var(--ok)"><i class="ic" data-icon="check"></i><span>Finished</span><b id="t-done">0</b></div>
+        <div class="tile card" style="--tc:var(--warn)"><i class="ic" data-icon="chart"></i><span>Avg score</span><b id="t-avg">–</b></div>
+        <div class="tile card" style="--tc:#f5b301"><i class="ic" data-icon="trophy"></i><span>Top score</span><b id="t-top">–</b></div>
+        <div class="tile card" style="--tc:var(--ok)"><i class="ic" data-icon="target"></i><span>Accuracy</span><b id="t-acc">–</b></div>
+      </div>
+      <div class="panel card">
+        <h3>Live leaderboard <input class="search" id="h-search" placeholder="Search name / roll no."></h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr>
+              <th data-sort="rank">#</th><th data-sort="name">Student</th><th data-sort="answered">Progress</th>
+              <th data-sort="score">Score</th><th data-sort="acc">Accuracy</th><th data-sort="avg">Avg time</th>
+              <th data-sort="tabs" title="Times the student left the quiz window">Left</th><th data-sort="status">Status</th><th></th>
+            </tr></thead>
+            <tbody id="h-rows"></tbody>
+          </table>
+          <div class="empty" id="h-empty">No students yet. Share the session code — students open this site and join.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="panel card"><h3><span class="h-ic"><i data-icon="megaphone"></i>Message students</span></h3>
+        <div class="bc"><input id="h-msg" maxlength="140" placeholder="e.g. 2 minutes left"><button class="btn sm" id="h-msg-send">Send</button></div>
+        <div class="chips" id="h-msg-chips"><button>2 minutes left</button><button>Stay in full screen</button><button>Silence please</button><button>Quiz starts shortly</button></div>
+      </div>
+      <div class="panel card"><h3>Score distribution</h3><div class="hist" id="h-hist"></div><div class="histx"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90+</span></div></div>
+      <div class="panel card"><h3>Topic accuracy</h3><div id="h-topics"></div></div>
+      <div class="panel card"><h3>Hardest questions</h3><div id="h-hard"><div class="dim tiny">Appears once answers come in.</div></div></div>
+      <div class="panel card"><h3>Activity</h3><div class="feed" id="h-feed"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="brandm"><div class="card brandm">
+  <div class="pdfm-head"><h3><i data-icon="image"></i>Branding</h3><button class="btn ghost sm" id="br-x" aria-label="Close"><i data-icon="close"></i></button></div>
+  <p class="muted tiny">Shown to students on the join page, Quiz Room, quiz and result screens, and on the projector leaderboard. Changes appear on every open screen straight away.</p>
+  <div class="br-grid">
+    <div>
+      <label for="br-org">Institution / organisation name <span class="muted">(optional)</span></label>
+      <input id="br-org" maxlength="80" placeholder="e.g. Cambridge Institute of Technology">
+      <label>Logo</label>
+      <div class="br-logo-row">
+        <div class="br-logo-prev" id="br-prev"></div>
+        <div class="br-logo-act">
+          <label class="btn sm br-up"><i data-icon="upload"></i>Upload logo image<input type="file" id="br-file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden></label>
+          <button class="btn ghost sm" id="br-img-del"><i data-icon="close"></i>Remove image</button>
+          <span class="muted tiny">PNG / JPG / SVG, square works best. Shrunk automatically.</span>
+        </div>
+      </div>
+      <label for="br-text">Logo letters <span class="muted">(optional — used when there is no image; empty = AnyQuiz mark)</span></label>
+      <input id="br-text" maxlength="4" placeholder="e.g. ABC" style="max-width:200px;text-transform:uppercase">
+      <label>Quiz title and subject</label>
+      <p class="muted tiny" style="margin:0 0 6px">These belong to the question set: <b id="br-title"></b></p>
+      <button class="btn ghost sm" id="br-edit"><i data-icon="pencil"></i>Change in Set questions</button>
+    </div>
+    <div>
+      <label>Preview</label>
+      <div class="br-preview card">
+        <div class="org" id="br-pv-org"></div>
+        <div class="brand"><div class="logo" id="br-pv-logo"></div><div><b id="br-pv-sub"></b><div class="muted tiny" id="br-pv-title"></div></div></div>
+        <div class="br-pv-lines"><i></i><i></i><i class="b"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="err" id="br-err"></div>
+  <div class="pm-actions"><button class="btn ghost" id="br-reset">Reset to default</button><button class="btn ghost" id="br-cancel">Cancel</button><button class="btn" id="br-save">Save branding</button></div>
+</div></div>
+
+<div class="overlay" id="setm"><div class="card setm">
+  <div class="pdfm-head"><h3><i data-icon="gear"></i>Settings</h3><button class="btn ghost sm" id="st-x" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="st-tabs" id="st-tabs">
+    <button data-tab="quiz" class="on"><i data-icon="list"></i>Questions</button>
+    <button data-tab="topics"><i data-icon="target"></i>Topics &amp; difficulty</button>
+    <button data-tab="fair"><i data-icon="lock"></i>Fair play</button>
+    <button data-tab="game"><i data-icon="trophy"></i>Game</button>
+    <button data-tab="join"><i data-icon="users"></i>Join page &amp; look</button>
+    <button data-tab="me"><i data-icon="key"></i>Instructor</button>
+  </div>
+  <div class="st-lock" id="st-lock" hidden><i data-icon="lock"></i>The quiz has started — questions, marks and fair-play settings are locked until you start a new session.</div>
+
+  <section class="st-pane on" data-pane="quiz">
+    <div class="st-grid">
+      <div><label for="st-mode">Quiz mode</label><select id="st-mode"><option value="question">Timer per question (no going back)</option><option value="exam">Exam: one timer for the whole quiz</option></select><small class="muted tiny" id="st-mode-note">Exam mode: students move freely, mark questions for review and change answers until they finish.</small></div>
+      <div id="st-exmin-wrap"><label for="st-exmin">Time for the whole quiz (exam mode)</label><select id="st-exmin"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 min</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
+      <div><label for="st-n">Questions per student</label><input id="st-n" type="number" min="1" max="108"></div>
+      <div><label for="st-sec">Seconds per question</label><select id="st-sec"></select><small class="muted tiny">Questions with their own time (Set questions) keep it.</small></div>
+      <div><label for="st-same">Question papers</label><select id="st-same"><option value="0">Different questions for each student</option><option value="1">Same questions for everyone</option></select></div>
+      <div><label for="st-neg">Negative marking (per wrong answer)</label><select id="st-neg"><option value="0">None</option><option value="0.25">−¼ of the marks</option><option value="0.3333333333333333">−⅓ of the marks</option><option value="0.5">−½ of the marks</option><option value="1">−full marks</option></select><small class="muted tiny">Unanswered questions always get 0.</small></div>
+      <div><label for="st-pass">Pass mark (%)</label><input id="st-pass" type="number" min="0" max="100" step="1"><small class="muted tiny">0 = no pass / fail. Shown to students and in Excel.</small></div>
+      <div><label for="st-count">Start countdown</label><select id="st-count"><option value="0">None</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
+    </div>
+    <div class="st-toggles">
+      <label class="toggle"><input type="checkbox" id="st-shufq"><span>Shuffle question order</span></label>
+      <label class="toggle"><input type="checkbox" id="st-shufo"><span>Shuffle option order (A–D)</span></label>
+      <label class="toggle"><input type="checkbox" id="st-sect"><span>Sections: keep each topic together (e.g. Module 1, then Module 2 …)</span></label>
+      <label class="toggle"><input type="checkbox" id="st-skip"><span>Show a Skip button</span></label>
+      <label class="toggle"><input type="checkbox" id="st-reveal"><span>Show students their score</span></label>
+      <label class="toggle"><input type="checkbox" id="st-review"><span>Answer review after the quiz ends</span></label>
+    </div>
+  </section>
+
+  <section class="st-pane" data-pane="topics">
+    <div class="st-grid">
+      <div><label>Topics to include <span class="muted" id="st-topics-n"></span></label><div class="st-topics" id="st-topics"></div>
+        <div class="st-links" style="margin-top:8px"><button class="btn ghost sm" id="st-t-all">All topics</button><button class="btn ghost sm" id="st-t-none">Clear</button></div></div>
+      <div><label for="st-mixon">Difficulty</label><select id="st-mixon"><option value="0">Any — balanced across the chosen topics</option><option value="1">Choose how many easy / medium / hard</option></select>
+        <div class="st-mix" id="st-mix">
+          <div><label for="st-mix1">Easy</label><input id="st-mix1" type="number" min="0"><small class="muted tiny" id="st-av1"></small></div>
+          <div><label for="st-mix2">Medium</label><input id="st-mix2" type="number" min="0"><small class="muted tiny" id="st-av2"></small></div>
+          <div><label for="st-mix3">Hard</label><input id="st-mix3" type="number" min="0"><small class="muted tiny" id="st-av3"></small></div>
+        </div>
+        <p class="muted tiny" id="st-mix-sum" style="margin-top:8px"></p></div>
+    </div>
+  </section>
+
+  <section class="st-pane" data-pane="fair">
+    <div class="st-grid">
+      <div><label for="st-leave">When a student leaves the quiz window</label><select id="st-leave"><option value="freeze">Warn, then freeze the quiz</option><option value="warn">Warn and report only</option><option value="off">Do nothing</option></select></div>
+      <div><label for="st-max">Warnings before freezing</label><select id="st-max"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select></div>
+    </div>
+    <div class="st-toggles">
+      <label class="toggle"><input type="checkbox" id="st-fs"><span>Run the quiz in full screen</span></label>
+      <label class="toggle"><input type="checkbox" id="st-wm"><span>Name watermark on the quiz screen</span></label>
+      <label class="toggle"><input type="checkbox" id="st-keys"><span>Block copy, right-click, shortcuts and screenshots</span></label>
+      <label class="toggle"><input type="checkbox" id="st-late"><span>Allow joining after the quiz has started</span></label>
+    </div>
+  </section>
+
+  <section class="st-pane" data-pane="game">
+    <p class="muted tiny" style="margin:0 0 4px" id="st-game-note">Ideas from game quizzes. Only in <b>Timer per question</b> mode. Marks and Excel results are counted as usual.</p>
+    <div class="st-toggles">
+      <label class="toggle"><input type="checkbox" id="st-game"><span><b>Speed + streak points</b> — faster correct answers earn more points (500–1000), each answer in a streak adds a bonus. The leaderboard and projector rank by points.</span></label>
+      <label class="toggle"><input type="checkbox" id="st-fb"><span><b>Instant feedback</b> — after each answer the student sees right / wrong, the correct answer and the explanation. Best for practice sessions.</span></label>
+      <label class="toggle"><input type="checkbox" id="st-rank"><span><b>Live rank</b> — after each answer the student sees their place in the class (e.g. 5th of 62).</span></label>
+    </div>
+  </section>
+
+  <section class="st-pane" data-pane="join">
+    <p class="muted tiny" style="margin:0 0 4px">Saved for every screen straight away (not only this session).</p>
+    <div class="st-grid">
+      <div><label for="st-idlabel">Student ID name</label><input id="st-idlabel" maxlength="40" placeholder="Roll number / USN"><small class="muted tiny">e.g. Register number, Admission no., Employee ID</small></div>
+      <div><label for="st-idex">ID example (placeholder)</label><input id="st-idex" maxlength="40" placeholder="e.g. 21CS045"></div>
+      <div><label for="st-theme">Default theme for students</label><select id="st-theme"><option value="">Follow the computer</option><option value="light">Light</option><option value="dark">Dark</option></select><small class="muted tiny">A student who switches it keeps their own choice.</small></div>
+      <div><label>Accent colour</label><div class="swatches" id="st-sw"></div></div>
+    </div>
+    <div class="st-toggles">
+      <label class="toggle"><input type="checkbox" id="st-idany"><span>Accept any ID format (letters, numbers and . _ @ / -)</span></label>
+      <label class="toggle"><input type="checkbox" id="st-bg"><span>Animated dot background on the join and login pages</span></label>
+    </div>
+  </section>
+
+  <section class="st-pane" data-pane="me">
+    <div class="st-grid">
+      <div><label for="st-idle">Lock this dashboard when idle</label><select id="st-idle"><option value="0">Never</option><option value="5">After 5 minutes</option><option value="10">After 10 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option><option value="60">After 1 hour</option></select><small class="muted tiny">The quiz keeps running while locked.</small></div>
+      <div><label>Other instructor settings</label><div class="st-links"><button class="btn ghost sm" id="st-pin"><i data-icon="key"></i>Change PIN</button><button class="btn ghost sm" id="st-brand"><i data-icon="image"></i>Name &amp; logo</button><button class="btn ghost sm" id="st-qs"><i data-icon="pencil"></i>Set questions</button></div></div>
+    </div>
+    <div class="st-toggles">
+      <label class="toggle"><input type="checkbox" id="st-def"><span>Use these questions, marks and fair-play settings as my defaults for new sessions</span></label>
+    </div>
+    <button class="btn ghost sm" id="st-factory" style="margin-top:12px"><i data-icon="refresh"></i>Restore all original settings</button>
+  </section>
+
+  <div class="err" id="st-err"></div>
+  <div class="pm-actions"><button class="btn ghost" id="st-cancel">Cancel</button><button class="btn" id="st-save">Save settings</button></div>
+</div></div>
+
+<div class="overlay" id="expm"><div class="card expm">
+  <div class="pdfm-head"><h3><i data-icon="download"></i>Download results</h3><button class="btn ghost sm" id="ex-x" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="ex-fmt"><button class="qe-ty" id="ex-fmt-x">Excel (.xlsx)</button><button class="qe-ty" id="ex-fmt-c">CSV (results only)</button>
+    <label for="ex-sort" class="ex-sortl">Order</label><select id="ex-sort"><option value="rank">By rank</option><option value="id">By roll number / ID</option><option value="name">By name (A–Z)</option></select></div>
+  <div class="ex-grid">
+    <div><label>Columns in the Results sheet <span class="ex-quick"><button class="btn ghost sm" id="ex-basic">Basic</button><button class="btn ghost sm" id="ex-all">All</button></span></label><div class="ex-cols" id="ex-cols"></div></div>
+    <div><div id="ex-sheets-wrap"><label>Extra sheets (Excel)</label><div class="ex-sheets" id="ex-sheets"></div></div>
+      <p class="muted tiny" style="margin-top:10px">Your choice is remembered on this computer. <button class="linkbtn" id="ex-reset">Reset to default</button></p>
+      <label style="margin-top:12px">Preview <span class="muted" id="ex-count"></span></label>
+      <div class="ex-preview" id="ex-preview"></div></div>
+  </div>
+  <div class="pm-actions"><button class="btn ghost" id="ex-cancel">Cancel</button><button class="btn" id="ex-go">Download</button></div>
+</div></div>
+
+<div class="overlay" id="pinm"><div class="card pinm">
+  <h3><i data-icon="key"></i>Change host PIN</h3><p class="muted tiny">Saved on this computer. Use 4–20 characters.</p>
+  <div class="field"><label for="pm-cur">Current PIN</label><input id="pm-cur" type="password" autocomplete="off"></div>
+  <div class="field"><label for="pm-new">New PIN</label><input id="pm-new" type="password" autocomplete="off" maxlength="20"></div>
+  <div class="field"><label for="pm-new2">Confirm new PIN</label><input id="pm-new2" type="password" autocomplete="off" maxlength="20"></div>
+  <div class="err" id="pm-err"></div>
+  <div class="pm-actions"><button class="btn ghost" id="pm-cancel">Cancel</button><button class="btn" id="pm-save">Save PIN</button></div>
+</div></div>
+
+<div class="overlay" id="pdfm"><div class="card pdfm">
+  <div class="pdfm-head"><h3><i data-icon="file"></i>Import questions from a PDF</h3><button class="btn ghost sm" id="pdfm-x" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="drop" id="pdfm-drop">
+    <div class="drop-ic" data-icon="upload"></div>
+    <b id="pdfm-drop-t">Drop a PDF here</b>
+    <span class="muted">The PDF must already contain the questions, options and answers. It is read on this computer — nothing goes to the internet.</span>
+    <label class="btn sm">Choose file<input type="file" id="pdfm-file" accept=".pdf,.txt,application/pdf,text/plain" hidden></label>
+    <details class="fmt"><summary>Supported format</summary>
+<pre>1. Which of these is a generative classifier?
+A) Logistic regression
+B) Naive Bayes
+C) SVM
+D) Perceptron
+Answer: B
+Explanation: It models p(x|y) and p(y).   (optional)
+
+Also understood: Q1) / Question 1:   (a) / a. / [A]
+options on one line: (a) x (b) y (c) z (d) w
+*B) option  or  option (correct)  marks the answer
+an answer key at the end:  1-B  2-C  3-A …
+Topic: / Section: / Chapter 2: … groups questions</pre></details>
+  </div>
+  <div id="pdfm-res" hidden>
+    <div class="pdfm-sum"><label for="pdfm-title">Quiz title</label><input id="pdfm-title" maxlength="120"><label for="pdfm-subject">Subject</label><input id="pdfm-subject" maxlength="120" placeholder="e.g. Physics"><span id="pdfm-stats"></span></div>
+    <div class="pdfm-list" id="pdfm-list"></div>
+    <div class="pdfm-foot"><span class="muted tiny" id="pdfm-note"></span><button class="btn ghost" id="pdfm-back">Choose another file</button><button class="btn ghost" id="pdfm-edit" title="Add images, marks and time per question">Open in editor</button><button class="btn" id="pdfm-use">Use these questions</button></div>
+  </div>
+  <div class="err" id="pdfm-err"></div>
+</div></div>
+<div class="overlay" id="qed"><div class="card qed">
+  <div class="qe-head">
+    <h3><i data-icon="pencil"></i>Set questions</h3>
+    <input id="qe-title" maxlength="120" placeholder="Quiz title, e.g. Unit test 2"><input id="qe-subject" maxlength="120" placeholder="Subject / course, e.g. Physics">
+    <div class="qe-hbtns">
+      <button class="btn ghost sm" id="qe-help-btn"><i data-icon="book"></i>How to</button>
+      <button class="btn ghost sm" id="qe-new" title="Start a blank question set">New blank</button>
+      <label class="btn ghost sm" title="Open a backup saved earlier (.json)">Open backup<input type="file" id="qe-open" accept=".json,application/json" hidden></label>
+      <button class="btn ghost sm" id="qe-dl" title="Download these questions as a backup file"><i data-icon="download"></i>Backup</button>
+      <button class="btn ghost sm" id="qe-x" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+  </div>
+  <div class="qe-body">
+    <aside class="qe-side">
+      <button class="btn sm" id="qe-add">+ Add question</button>
+      <div class="qe-list" id="qe-list"></div>
+      <div class="qe-count tiny muted" id="qe-count"></div>
+    </aside>
+    <section class="qe-main"><div class="qe-form" id="qe-form"></div></section>
+    <aside class="qe-pv"><label>Student view</label><div class="qe-prev" id="qe-prev"></div></aside>
+  </div>
+  <div class="qe-foot"><span class="tiny" id="qe-msg"></span><span class="tiny badc" id="qe-save-note"></span><button class="btn" id="qe-save"><i data-icon="check"></i>Save &amp; use these questions</button></div>
+  <div class="qe-help" id="qe-help">
+    <div class="card">
+      <h3><i data-icon="book"></i>How to set questions</h3>
+      <ol>
+        <li><b>Add a question</b> with <b>+ Add question</b>. Type the question in the big box.</li>
+        <li><b>Image (optional):</b> click <i>Add an image</i>, drag a picture onto it, or copy a picture/screenshot and press <b>Ctrl+V</b>. Big photos are shrunk automatically.</li>
+        <li><b>Options:</b> type 2 to 4 options and <b>click the circle</b> next to the correct one (it turns green).</li>
+        <li><b>Question type:</b> <i>Multiple choice</i> (one correct option), <i>True / False</i>, <i>Select all that apply</i> (tick every correct option — the student must choose exactly those to get the mark), or <i>Typed answer</i> (list the accepted answers one per line; for numbers you can allow a tolerance).</li>
+        <li><b>Marks:</b> how much the question is worth (e.g. 1, 2 or 0.5). The total is shown under the list.</li>
+        <li><b>Time:</b> seconds for this question. <i>Default</i> uses <b>Seconds per question</b> from Quiz settings.</li>
+        <li><b>Topic</b> groups questions. Each student's paper is balanced across topics; the dashboard shows accuracy per topic.</li>
+        <li><b>Explanation</b> (optional) is shown to students in the answer review after the quiz.</li>
+        <li>The <b>Student view</b> on the right shows exactly what students will see. Questions in red still need something.</li>
+        <li>Click <b>Save &amp; use these questions</b>. This starts a new session — export old results first.</li>
+        <li>In <b>Quiz settings</b>, set <b>Questions per student</b>. To give everyone every question (in a different order), set it to the total number of questions.</li>
+        <li><b>Backup</b> downloads the questions as a file; <b>Open backup</b> loads it again later or on another laptop.</li>
+      </ol>
+      <p class="muted tiny">Tip: for formulas you can type <code>x&lt;sub&gt;i&lt;/sub&gt;</code> → x<sub>i</sub> and <code>e&lt;sup&gt;2&lt;/sup&gt;</code> → e<sup>2</sup>. You can also start from a PDF with <b>Import from PDF</b> and then <b>Open in editor</b>.</p>
+      <button class="btn" onclick="this.closest('.qe-help').classList.remove('on')">Got it</button>
+    </div>
+  </div>
+</div></div>
+<input type="file" id="qe-img-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+<div class="toast" id="idle-toast" role="status"></div>
+<div class="proj" id="proj">
+  <button class="btn ghost sm proj-x" id="proj-x"><i data-icon="close"></i>Close</button>
+  <div class="proj-in">
+    <div class="proj-title"><div class="logo"></div><div><div class="org" data-org hidden></div><h1>Leaderboard</h1><p id="proj-sub"></p></div></div>
+    <div class="podium" id="proj-podium"></div>
+    <ol class="proj-list" id="proj-list"></ol>
+  </div>
+</div>
+
+<!-- Theme switch adapted from Uiverse.io by witer33 -->
+<div class="theme-toggle" id="theme-btn" title="Switch light / dark theme">
+  <input id="theme-switch" type="checkbox" aria-label="Dark theme">
+  <label for="theme-switch" class="ts-circle"><span class="ts-crescent"></span></label>
+</div>
+
+<script src="bg-dotgrid.js"></script>
+<script src="questions/module1.js"></script>
+<script src="server-mode.js"></script>
+<script src="js/core.js"></script>
+<script src="js/gradient-text.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="js/pdfimport.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/branding.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>
