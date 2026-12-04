@@ -1,0 +1,18 @@
+# Created by server.py at run time: sessions, results, changed PIN, imported questions, branding
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Exports you download from the dashboard
+*.xlsx
+*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
